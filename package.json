@@ -2,10 +2,10 @@
   "name": "sidcms-backend",
   "version": "1.0.0",
   "description": "",
-  "main": "server.js",
+  "main": "test-server.js",
   "scripts": {
-    "dev": "nodemon server.js",
-    "start": "node server.js"
+    "dev": "nodemon test-server.js",
+    "start": "node test-server.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",

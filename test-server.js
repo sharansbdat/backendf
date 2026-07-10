@@ -27,19 +27,34 @@ app.get('/api/test', (req, res) => {
 // Login endpoint (mock)
 app.post('/api/auth/login', (req, res) => {
   const { email, password } = req.body;
-  if (email === 'admin@abcschool.com' && password === 'admin123') {
-    res.json({
-      success: true,
-      token: 'mock_token_12345',
-      user: { id: 1, name: 'Admin', email: 'admin@abcschool.com', role: 'admin' }
-    });
-  } else {
-    res.status(401).json({
-      success: false,
-      message: 'Invalid credentials'
-    });
+  console.log(`🔑 Login attempt: Email = "${email}", Password = "${password}"`);
+
+  // Determine role based on the email content (defaulting to 'admin')
+  let role = 'admin';
+  let name = 'Admin User';
+  
+  if (email && email.includes('staff')) {
+    role = 'staff';
+    name = 'School Staff';
+  } else if (email && email.includes('super')) {
+    role = 'super';
+    name = 'Super Admin';
   }
+
+  console.log(`✅ Auto-approved login: Role = ${role}, Name = ${name}`);
+  
+  res.json({
+    success: true,
+    token: `mock_token_${role}_${Date.now()}`,
+    user: { 
+      id: role === 'admin' ? 1 : (role === 'staff' ? 2 : 3),
+      name: name,
+      email: email || 'user@example.com',
+      role: role
+    }
+  });
 });
+
 
 // Classes endpoint
 app.get('/api/classes', (req, res) => {
